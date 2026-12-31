@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="pt-MZ">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex"><title>L4 Expansão mudou de endereço</title>
+<style>body{margin:0;min-height:100vh;display:grid;place-content:center;gap:16px;padding:24px;font:17px/1.5 system-ui,sans-serif;background:#0c0c0d;color:#fff}a{color:#0c0c0d;background:#fff;padding:14px 20px;border-radius:12px;text-decoration:none;text-align:center;font-weight:600}h1{font-size:24px;margin:0}#falta{max-width:34ch}blockquote{margin:12px 0;padding-left:12px;border-left:3px solid #8b2cf5;white-space:pre-wrap;overflow-wrap:anywhere}p{margin:0;max-width:34ch;opacity:.8}</style>
+</head>
+<body>
+<h1>A L4 Expansão mudou de endereço</h1>
+<p>Entra com o mesmo email e a mesma senha. Depois guarda o novo endereço no ecrã do telemóvel.</p>
+<div id="falta" hidden><p><strong>Tens uma mensagem por confirmar neste telemóvel:</strong></p><blockquote id="texto"></blockquote><p>Se já a enviaste, abre esse contacto no endereço novo e confirma o envio.</p></div>
+<a id="novo" href="https://l4-expansao.pages.dev/">Abrir a L4 Expansão</a>
+<script>
+// The screen that was open goes along. Nothing kept in this phone leaves by here.
+var novo = document.getElementById('novo'); novo.href += location.hash
+if (navigator.serviceWorker) navigator.serviceWorker.getRegistrations().then(function (all) { all.forEach(function (r) { if (new URL(r.scope).pathname === '/l4-expansao/') r.unregister() }) })
+// A message opened and never confirmed stays in this phone, at this address. It is shown, and nobody is taken away before reading it.
+var falta = null; try { falta = JSON.parse(localStorage.getItem('l4-pending')) } catch (e) {}
+if (falta && falta.text) { document.getElementById('texto').textContent = String(falta.text).slice(0, 300); document.getElementById('falta').hidden = false }
+else setTimeout(function () { location.replace(novo.href) }, 4000)
+</script>
+</body>
+</html>
